@@ -3,6 +3,7 @@ package shapes
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 type Shape interface {
@@ -58,10 +59,10 @@ func (t Triangle) Perimeter() float64 {
 }
 
 func (t Triangle) Area() float64 {
-	p := t.Perimeter() / 2
+	semiperimeter := t.Perimeter() / 2
 
 	return math.Sqrt(
-		p * (p - t.SideA) * (p - t.SideB) * (p - t.SideC),
+		semiperimeter * (semiperimeter - t.SideA) * (semiperimeter - t.SideB) * (semiperimeter - t.SideC),
 	)
 }
 
@@ -76,8 +77,8 @@ func Run() {
 	fmt.Println("\n=== Shapes ===")
 
 	for _, figure := range figures {
-		fmt.Printf("%T area: %.2f perimeter: %.2f\n",
-			figure,
+		fmt.Printf("%-10s area: %.2f perimeter: %.2f\n",
+			strings.TrimPrefix(fmt.Sprintf("%T", figure), "shapes."),
 			figure.Area(),
 			figure.Perimeter(),
 		)
