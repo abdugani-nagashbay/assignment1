@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"assignment1/library"
+	"fmt"
+)
 
 func main() {
 	for {
@@ -17,7 +20,7 @@ func main() {
 
 		switch choice {
 		case 1:
-			fmt.Println("Library")
+			library.Run()
 		case 2:
 			fmt.Println("Shapes")
 		case 3:

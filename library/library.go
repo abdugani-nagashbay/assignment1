@@ -71,3 +71,75 @@ func (l *Library) ListAvailableBooks() []Book {
 
 	return available
 }
+func Run() {
+	lib := NewLibrary()
+
+	for {
+		fmt.Println("\n=== Library ===")
+		fmt.Println("1. Add book")
+		fmt.Println("2. Borrow book")
+		fmt.Println("3. Return book")
+		fmt.Println("4. List available books")
+		fmt.Println("0. Back")
+
+		var choice int
+		fmt.Print("Choose: ")
+		fmt.Scan(&choice)
+
+		switch choice {
+		case 1:
+			var book Book
+
+			fmt.Print("ID: ")
+			fmt.Scan(&book.ID)
+
+			fmt.Print("Title: ")
+			fmt.Scan(&book.Title)
+
+			fmt.Print("Author: ")
+			fmt.Scan(&book.Author)
+
+			err := lib.AddBook(book)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book added.")
+			}
+
+		case 2:
+			var id string
+			fmt.Print("ID: ")
+			fmt.Scan(&id)
+
+			err := lib.BorrowBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book borrowed.")
+			}
+
+		case 3:
+			var id string
+			fmt.Print("ID: ")
+			fmt.Scan(&id)
+
+			err := lib.ReturnBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book returned.")
+			}
+
+		case 4:
+			for _, book := range lib.ListAvailableBooks() {
+				fmt.Println(book.ID, book.Title, book.Author)
+			}
+
+		case 0:
+			return
+
+		default:
+			fmt.Println("Invalid choice")
+		}
+	}
+}
