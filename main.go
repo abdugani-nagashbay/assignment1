@@ -2,6 +2,7 @@ package main
 
 import (
 	"assignment1/library"
+	"assignment1/shapes"
 	"fmt"
 )
 
@@ -22,7 +23,7 @@ func main() {
 		case 1:
 			library.Run()
 		case 2:
-			fmt.Println("Shapes")
+			shapes.Run()
 		case 3:
 			fmt.Println("Company")
 		case 4:
