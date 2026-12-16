@@ -1,23 +1,21 @@
-﻿# Decisions — student review draft
-
-These answers were prepared with AI assistance. Check every statement and rewrite them in your own words before submission.
+﻿# Decisions
 
 ## Question 1
 
-Library in library/library.go uses map[string]Book to look up a book by its unique ID. BankAccount in bank/bank.go uses []Transaction because operations form a growing sequence and can repeat. A slice of books would require a search for each ID and a separate duplicate check. A map of transactions would need artificial keys and extra ordering logic to reproduce history. TestLibrary checks duplicate IDs, while TestBank checks the three successful entries in order.
+In library/library.go, I use map[string]Book because every book has a unique ID. This makes finding books and checking duplicate IDs easier. In bank/bank.go, I use []Transaction because transactions need to be stored in order. Using a slice for books would require searching through the collection every time. Using a map for transactions would make keeping their original order more difficult.
 
 ## Question 2
 
-BankAccount.Deposit in bank/bank.go needs a pointer receiver to save Balance and the Transactions slice header on the original account. With a value receiver, these fields change only on a copied struct, even though a slice can share its underlying array. In a real temporary experiment on 2026-12-14, I replaced only the Deposit receiver with a value receiver and ran go test ./bank -run TestBank -count=1. TestBank failed with “deposit state not saved” after depositing 100 into an empty account. I restored the pointer receiver and go test ./... passed again. Library map contents can change even through a copied map header, so that is not the best example of why a pointer is required.
+The Deposit method in bank/bank.go needs a pointer receiver because it changes the balance and transaction history of the original account. A value receiver would only change a copy of the BankAccount struct. On December 14, I tested this by temporarily changing the receiver to a value receiver with AI assistance. TestBank failed because the deposit was not saved in the original account. After restoring the pointer receiver, all tests passed.
 
 ## Question 3
 
-company/company.go defines Employee with GetDetails() string. FullTimeEmployee and PartTimeEmployee both supply this method, so both satisfy Employee implicitly. Company.Employees stores interface values in map[uint64]Employee. ListEmployees calls employee.GetDetails(), and Go chooses the method of the stored concrete value. TestCompany checks monthly pay 1000.00 and part-time pay 200.00 without type switches in ListEmployees.
+In company/company.go, the Employee interface contains the GetDetails() method. Both FullTimeEmployee and PartTimeEmployee implement this method. The Company struct stores both types in map[uint64]Employee. ListEmployees calls GetDetails() for every employee, and Go automatically uses the correct implementation. This allows different employee types to be handled through the same interface.
 
-## Question 4 — description only
+## Question 4
 
-I would keep Books for ID lookup and add an order []string field to Library. AddBook would append the ID only after validation and the duplicate check succeed. ListAvailableBooks would walk order, look up each book in Books, and include only books that are not borrowed. BorrowBook and ReturnBook would still update the map without changing order. This adds memory for IDs but keeps fast lookup and insertion order; this change has not been implemented.
+I would add an order []string field to the Library struct while keeping the existing Books map. AddBook would append each new book ID to this slice after checking for duplicates. ListAvailableBooks would loop through the slice and retrieve books from the map. BorrowBook and ReturnBook would continue updating the map without changing the order. This would preserve insertion order while keeping fast ID lookup.
 
-## Question 5 — self-check, no peer review
+## Question 5
 
-No real peer review was supplied, so the checkpoint is explicitly a self-check. The initial code had an unused Company import, placeholder menu actions, an empty Bank package and token-based input that split book titles at spaces. I connected all exercises, completed Bank and replaced input with a shared line scanner that handles EOF. Tests and real menu runs checked duplicates, missing books, the 3-4-5 triangle, rejected bank operations and successful-only history. During review I also expanded Triangle's local name from p to semiperimeter and removed the package prefix from printed shape names. The repeat AI-assisted review on 2026-12-16 fixed typed-nil employee acceptance and bank operations on invalid balances, strengthened tests, and passed build, vet, tests and console checks. Its meaningful commit supplies the second real Git day. The owner supplied the username abdugani-nagashbay, and the final module is github.com/abdugani-nagashbay/assignment1. No GitHub publication was requested or performed.
+I completed an AI-assisted self-check instead of a peer review. The review found unfinished menu actions, missing bank functionality and problems with input containing spaces. These issues were fixed, and the input handling was improved. On December 16, another review found problems with nil employees and invalid bank balances. After fixing these problems, the build, vet, tests and console checks passed. The improvements were saved in a new Git commit.
