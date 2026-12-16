@@ -27,3 +27,36 @@ func TestLibrary(t *testing.T) {
 		t.Fatal("empty fields accepted")
 	}
 }
+
+func TestLibraryRejectsBlankFields(t *testing.T) {
+	for _, book := range []Book{
+		{ID: " \t", Title: "Go", Author: "Writer"},
+		{ID: "1", Title: " \t", Author: "Writer"},
+		{ID: "1", Title: "Go", Author: " \t"},
+	} {
+		var l Library
+		if err := l.AddBook(book); err == nil {
+			t.Fatalf("accepted blank field: %+v", book)
+		}
+		if len(l.Books) != 0 {
+			t.Fatal("rejected book changed library")
+		}
+	}
+}
+
+func TestZeroValueLibrary(t *testing.T) {
+	var l Library
+	book := Book{ID: "1", Title: "Go Programming", Author: "A Writer"}
+	if err := l.AddBook(book); err != nil {
+		t.Fatal(err)
+	}
+	if l.Books[book.ID] != book {
+		t.Fatal("book was not stored")
+	}
+	if err := l.AddBook(Book{ID: "1", Title: "Replacement", Author: "Other"}); err == nil {
+		t.Fatal("accepted duplicate")
+	}
+	if l.Books[book.ID] != book {
+		t.Fatal("duplicate replaced original book")
+	}
+}

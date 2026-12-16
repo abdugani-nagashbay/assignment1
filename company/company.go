@@ -1,6 +1,9 @@
 package company
 
-import "fmt"
+import (
+	"fmt"
+	"reflect"
+)
 
 type Employee interface {
 	GetDetails() string
@@ -46,6 +49,14 @@ func NewCompany() *Company {
 func (c *Company) AddEmployee(id uint64, e Employee) error {
 	if e == nil {
 		return fmt.Errorf("employee is required")
+	}
+	// An interface containing a nil pointer is not itself nil.
+	value := reflect.ValueOf(e)
+	switch value.Kind() {
+	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Ptr, reflect.Slice:
+		if value.IsNil() {
+			return fmt.Errorf("employee is required")
+		}
 	}
 	if c.Employees == nil {
 		c.Employees = make(map[uint64]Employee)

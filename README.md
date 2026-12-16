@@ -77,4 +77,4 @@ Concepts: packages, structs, maps, slices, append, methods, pointer and value re
 
 ## Submission limitations
 
-The repository has no remote. The module currently remains `assignment1` until the owner supplies a verified GitHub username; do not invent one. All observed commits are on 2026-12-14, so the two-day Git criterion is still pending. Student surname is unknown, so final named archive creation is pending. See CHECKPOINT.md for real verification and the requirement matrix. Review and rewrite the draft DECISIONS.md in your own words before submission.
+The repository has no remote. The module currently remains `assignment1` until the owner supplies a verified GitHub username; do not invent one. The repeat review and correction commit on 2026-12-16 completes the two-day Git criterion alongside the seven commits from 2026-12-14. Student surname is unknown, so final named archive creation is pending. See CHECKPOINT.md for real verification and the requirement matrix. Review and rewrite the draft DECISIONS.md in your own words before submission.

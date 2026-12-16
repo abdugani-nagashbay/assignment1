@@ -23,7 +23,14 @@ func validAmount(amount float64) bool {
 	return amount > 0 && !math.IsNaN(amount) && !math.IsInf(amount, 0)
 }
 
+func validBalance(balance float64) bool {
+	return balance >= 0 && !math.IsNaN(balance) && !math.IsInf(balance, 0)
+}
+
 func (a *BankAccount) Deposit(amount float64) error {
+	if !validBalance(a.Balance) {
+		return fmt.Errorf("balance must be non-negative and finite")
+	}
 	if !validAmount(amount) || math.IsInf(a.Balance+amount, 0) {
 		return fmt.Errorf("deposit must be positive and finite")
 	}
@@ -34,6 +41,9 @@ func (a *BankAccount) Deposit(amount float64) error {
 }
 
 func (a *BankAccount) Withdraw(amount float64) error {
+	if !validBalance(a.Balance) {
+		return fmt.Errorf("balance must be non-negative and finite")
+	}
 	if !validAmount(amount) {
 		return fmt.Errorf("withdrawal must be positive and finite")
 	}

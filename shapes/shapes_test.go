@@ -14,8 +14,10 @@ func TestShapes(t *testing.T) {
 		{Rectangle{}, 0, 0}, {Circle{}, 0, 0}, {Square{}, 0, 0}, {Triangle{1, 1, 2}, 0, 4},
 	}
 	for _, c := range cases {
-		if math.Abs(c.shape.Area()-c.area) > 1e-9 || math.Abs(c.shape.Perimeter()-c.perimeter) > 1e-9 {
-			t.Errorf("incorrect %T", c.shape)
+		area, perimeter := c.shape.Area(), c.shape.Perimeter()
+		// Negate the acceptable range so NaN cannot silently pass the comparison.
+		if !(math.Abs(area-c.area) <= 1e-9) || !(math.Abs(perimeter-c.perimeter) <= 1e-9) {
+			t.Errorf("%T: area=%v perimeter=%v, want area=%v perimeter=%v", c.shape, area, perimeter, c.area, c.perimeter)
 		}
 	}
 }

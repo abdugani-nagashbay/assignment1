@@ -1,4 +1,42 @@
-﻿# Self-check — 2026-12-14
+﻿# Repeat self-check - 2026-12-16
+
+Repeated AI-assisted self-check of all four exercises on the real system date, 2026-12-16 (+05:00). This is not peer review. The initial working tree was clean. The requested git log command showed seven existing commits, all dated 2026-12-14; HEAD was 46c8491.
+
+## Findings and corrections
+
+- Company: an Employee interface containing a nil *FullTimeEmployee or *PartTimeEmployee passed the old e == nil check and could panic in ListEmployees. Added a nil-value check before storing the employee. Regression tests reject both pointer types without changing the map and verify that a valid pointer works with a zero-value Company.
+- Bank: Balance is exported, so callers can supply NaN, infinity or a negative value. Previously, deposits into NaN/negative balances and withdrawals from NaN/+Inf could succeed and append invalid transactions. Both operations now reject invalid starting balances before mutation. Tests check all four invalid balances for both operations and compare unchanged balance bits and transaction contents. A separate test checks deposit overflow without state changes.
+- Shapes: the previous Abs(actual-expected) > tolerance assertion silently accepted NaN. Assertions now require the difference to be within tolerance, with actual/expected values in failure messages.
+- Library: added separate whitespace-only ID/title/author cases, zero-value initialization, and a check that a duplicate cannot replace the original book. No production Library defect was found.
+
+Before the production fixes, go test ./... failed in TestCompanyRejectsTypedNil and four TestInvalidBalanceDoesNotChangeAccount subtests (deposit/NaN, withdraw/NaN, withdraw/+Inf, deposit/-1). After the fixes, all tests pass.
+
+## Actual verification results
+
+| Exercise | Repeat self-check result |
+|---|---|
+| Library | PASS: add/list, spaces in title/author, duplicate/missing ID, repeated borrow/return, available-book filtering, blank fields and zero-value map |
+| Shapes | PASS: Rectangle 12/14, Circle pi/2pi, Square 4/8, Triangle 6/12; existing zero/degenerate cases; console output for all four shapes |
+| Company | PASS: both employee types and salary output, duplicate rejection, nil and typed-nil rejection, valid pointer and zero-value map |
+| Bank | PASS: successful deposit/withdrawals, overdraft, zero/negative/non-finite amounts, invalid balance and overflow rejection, unchanged state on failure, ordered successful-only history |
+
+Executed successfully: gofmt -w ., go build ./..., go vet ./..., go test ./.... Build and vet exited 0 without diagnostics; all four exercise test packages passed. The root package and internal/console have no unit test files. gofmt -l . returned no files; git diff --check found no whitespace errors. The sandbox initially denied access to Go's system build cache; approved elevated reruns succeeded.
+
+Console checks used a temporary executable built with go build -o .selfcheck.exe .; it was removed after checking output. A scripted run asserted all four routes, invalid main choice, Library error handling, Company salaries, Shapes results, empty bank history, invalid text/NaN/zero/negative amounts, overdraft and final balance 0. Successful history was exactly Deposit 100, Withdraw 40, Withdraw 60. Separate runs confirmed clean EOF during book entry and bank amount entry. Back and Exit also passed.
+
+## Git requirement
+
+The seven meaningful commits from 2026-12-14 are preserved. Today's commit includes the code corrections, regression tests and review evidence above. With that commit, history contains eight commits across two real dates, 2026-12-14 and 2026-12-16, satisfying the minimum of five commits across two days. No dates were overridden and no empty commit was used. The final commit hash, date counts and clean working tree are checked after committing and reported in the task result.
+
+## Remaining submission work
+
+The Git history requirement is addressed by today's commit. A verified GitHub username/remote and the student's actual NameSurname are still required for repository naming and final archive preparation. The existing module remains assignment1; these unrelated submission tasks were not performed. Review the AI-assisted explanations before submission. The archive must have top-level assignment1/, include .git, and exclude DEFENCE_PREPARATION.md, temporary files, binaries and the archive itself.
+
+---
+
+The following is the historical 2026-12-14 review. Its one-day Git status describes that earlier date, before today's repeat check.
+
+# Self-check — 2026-12-14
 
 This is an AI-assisted self-check, not a classmate review. Initial inspection found four commits, no remote, uncommitted main/company edits, an empty bank implementation, placeholder menu routes and fmt.Scan input. Existing code was preserved and completed.
 

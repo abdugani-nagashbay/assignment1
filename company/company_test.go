@@ -21,3 +21,29 @@ func TestCompany(t *testing.T) {
 	}
 	c.ListEmployees()
 }
+
+func TestCompanyRejectsTypedNil(t *testing.T) {
+	var full *FullTimeEmployee
+	var part *PartTimeEmployee
+	for _, employee := range []Employee{full, part} {
+		var c Company
+		if err := c.AddEmployee(1, employee); err == nil {
+			t.Fatalf("accepted typed nil employee %T", employee)
+		}
+		if len(c.Employees) != 0 {
+			t.Fatal("rejected employee changed company")
+		}
+		c.ListEmployees()
+	}
+}
+
+func TestZeroValueCompanyAcceptsPointerEmployee(t *testing.T) {
+	var c Company
+	employee := &FullTimeEmployee{ID: 1, Name: "Alex", MonthlySalary: 1000}
+	if err := c.AddEmployee(1, employee); err != nil {
+		t.Fatal(err)
+	}
+	if c.Employees[1] != employee {
+		t.Fatal("valid pointer employee was not stored")
+	}
+}
