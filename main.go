@@ -1,12 +1,12 @@
 package main
 
 import (
-	"assignment1/bank"
-	"assignment1/company"
-	"assignment1/internal/console"
-	"assignment1/library"
-	"assignment1/shapes"
 	"fmt"
+	"github.com/abdugani-nagashbay/assignment1/bank"
+	"github.com/abdugani-nagashbay/assignment1/company"
+	"github.com/abdugani-nagashbay/assignment1/internal/console"
+	"github.com/abdugani-nagashbay/assignment1/library"
+	"github.com/abdugani-nagashbay/assignment1/shapes"
 )
 
 func main() {

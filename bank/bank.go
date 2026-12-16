@@ -1,8 +1,8 @@
 package bank
 
 import (
-	"assignment1/internal/console"
 	"fmt"
+	"github.com/abdugani-nagashbay/assignment1/internal/console"
 	"math"
 	"strconv"
 )

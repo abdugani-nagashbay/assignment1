@@ -1,4 +1,18 @@
-﻿# Repeat self-check - 2026-12-16
+﻿# Final submission check - 2026-12-16
+
+Author: Abdugani Nagashbay. The owner supplied GitHub username abdugani-nagashbay. Module and all local imports now use github.com/abdugani-nagashbay/assignment1. No remote was added and nothing was published to GitHub.
+
+Final checks after the module change: gofmt -w ., go build ./..., go vet ./..., go test ./... all succeeded. All four exercise test packages passed. No extra functionality was added. README.md, DECISIONS.md and AI_USAGE.md were reviewed and updated.
+
+The existing 21-item functional matrix (L1-L7, S1-S3, C1-C5, B1-B6) was checked against the code and tests. All listed checks pass. The original assignment document is not present, so exact correspondence of this matrix to the original 21 requirements cannot be independently confirmed. No peer review was supplied. DECISIONS.md remains a draft for the student's review and personalization.
+
+All eight original commits are preserved unchanged; one new commit records module and submission documentation changes. The ZIP is named Assignment1_AbduganiNagashbay.zip and contains a top-level assignment1/ directory, source/tests/docs, and the complete hidden .git directory. Working files exclude DEFENCE_PREPARATION.md, .exe files, temporary files and the ZIP itself. Git history still contains previously committed documents, as required by preservation of all original commits. The omitted tracked defence document will appear deleted in git status in an extracted submission, but is retained in the source checkout.
+
+Archive checks after creation: compare every archived file against the source, check required/forbidden entries, extract and verify git fsck, exact original commit hashes and nine-commit history. Final results are reported with the full archive path. Earlier sections below are dated historical records; their pending naming/archive items are superseded by this section.
+
+---
+
+# Repeat self-check - 2026-12-16
 
 Repeated AI-assisted self-check of all four exercises on the real system date, 2026-12-16 (+05:00). This is not peer review. The initial working tree was clean. The requested git log command showed seven existing commits, all dated 2026-12-14; HEAD was 46c8491.
 

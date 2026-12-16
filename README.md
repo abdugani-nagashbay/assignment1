@@ -77,4 +77,8 @@ Concepts: packages, structs, maps, slices, append, methods, pointer and value re
 
 ## Submission limitations
 
-The repository has no remote. The module currently remains `assignment1` until the owner supplies a verified GitHub username; do not invent one. The repeat review and correction commit on 2026-12-16 completes the two-day Git criterion alongside the seven commits from 2026-12-14. Student surname is unknown, so final named archive creation is pending. See CHECKPOINT.md for real verification and the requirement matrix. Review and rewrite the draft DECISIONS.md in your own words before submission.
+Author: Abdugani Nagashbay. Module: `github.com/abdugani-nagashbay/assignment1`, using the GitHub username supplied by the owner. The project has not been published and no remote was added. The history includes the eight original commits across 2026-12-14 and 2026-12-16 plus the final module/submission commit.
+
+Submission archive: Assignment1_AbduganiNagashbay.zip, with top-level assignment1/ and the complete .git directory. DEFENCE_PREPARATION.md, executables and temporary files are excluded from the working files in the archive. Because Git history is preserved, previously committed files remain recoverable from .git.
+
+Build, vet and tests pass. The 21-item functional matrix in CHECKPOINT.md was reviewed, but the original assignment text is not available for independent comparison. DECISIONS.md remains an AI-assisted draft that the student must read, understand and personalize before submission.
