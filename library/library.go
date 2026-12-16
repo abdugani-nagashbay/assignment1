@@ -2,8 +2,9 @@ package library
 
 import (
 	"fmt"
-	"github.com/abdugani-nagashbay/assignment1/internal/console"
 	"strings"
+
+	"github.com/abdugani-nagashbay/assignment1/internal/console"
 )
 
 type Book struct {
@@ -81,10 +82,19 @@ func (l *Library) ListAvailableBooks() []Book {
 
 	return available
 }
+func (l *Library) CountBorrowed() int {
+	count := 0
+	for _, book := range l.Books {
+		if book.IsBorrowed {
+			count++
+		}
+	}
+	return count
+}
 func Run() {
 	lib := NewLibrary()
 	for {
-		fmt.Println("\n=== Library ===\n1. Add book\n2. Borrow\n3. Return\n4. List available\n0. Back")
+		fmt.Println("\n=== Library ===\n1. Add book\n2. Borrow\n3. Return\n4. List available\n5. Count borrowed\n0. Back")
 		choice, ok := console.Read("Choose: ")
 		if !ok {
 			return
@@ -132,6 +142,8 @@ func Run() {
 			for _, book := range books {
 				fmt.Printf("%s | %s | %s\n", book.ID, book.Title, book.Author)
 			}
+		case "5":
+			fmt.Printf("Borrowed books: %d\n", lib.CountBorrowed())
 		case "0":
 			return
 		default:
